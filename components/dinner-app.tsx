@@ -50,7 +50,7 @@ const TABLE_SIZES = [
 ];
 
 const BUDGETS = ["Économique", "Modéré", "Généreux", "Sans limite"];
-const DIETARY = ["Aucune", "Peu épicé", "Sans porc", "Léger", "Végétarien possible"];
+const DIETARY = ["Aucune", "Peu épicé", "Léger", "Végétarien possible"];
 
 function BrandLogo({ compact = false }) {
   const width = compact ? 100 : 180;
@@ -499,6 +499,19 @@ export default function DinnerApp() {
             <button type="button" style={styles.cta} onClick={() => go(1)}>
               Découvrir mon menu
             </button>
+            <p
+              style={{
+                textAlign: "center",
+                marginTop: "28px",
+                fontSize: "11px",
+                color: "#6B8AA8",
+                letterSpacing: "1px",
+              }}
+            >
+              <a href="/qr" style={{ color: "#9BB5D4", textDecoration: "none" }}>
+                QR code table →
+              </a>
+            </p>
           </div>
         )}
 

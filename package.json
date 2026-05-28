@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "qr": "node scripts/generate-qr.mjs",
     "clean": "node -e \"try{require('fs').rmSync('.next',{recursive:true,force:true})}catch(e){}\"",
     "dev": "next dev --turbopack",
     "dev:clean": "npm run clean && next dev --turbopack",
@@ -20,6 +21,7 @@
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "qrcode": "^1.5.4",
     "typescript": "^5.7.0"
   }
 }
