@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { DinnerRecommendation } from "@/lib/dinner";
 import { RESTAURANT } from "@/lib/menu";
 
@@ -52,6 +52,22 @@ const TABLE_SIZES = [
 const BUDGETS = ["Économique", "Modéré", "Généreux", "Sans limite"];
 const DIETARY = ["Aucune", "Peu épicé", "Léger", "Végétarien possible"];
 
+const LOADING_STEPS = [
+  { threshold: 0, text: "Analyse de votre table…" },
+  { threshold: 18, text: "Sélection des entrées…" },
+  { threshold: 38, text: "Composition des plats…" },
+  { threshold: 58, text: "Choix des desserts…" },
+  { threshold: 75, text: "Accords mets & alcools…" },
+  { threshold: 90, text: "Finalisation du menu…" },
+];
+
+function loadingMessage(progress: number): string {
+  return (
+    [...LOADING_STEPS].reverse().find((s) => progress >= s.threshold)?.text ??
+    LOADING_STEPS[0].text
+  );
+}
+
 function BrandLogo({ compact = false }) {
   const width = compact ? 100 : 180;
   const height = compact ? 100 : 180;
@@ -84,6 +100,7 @@ export default function DinnerApp() {
   const [budget, setBudget] = useState<string | null>(null);
   const [dietary, setDietary] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [dinner, setDinner] = useState<
     DinnerRecommendation | { error: true; message?: string } | null
   >(null);
@@ -109,9 +126,24 @@ export default function DinnerApp() {
     go(0);
   };
 
+  useEffect(() => {
+    if (!loading) return;
+
+    const tick = setInterval(() => {
+      setProgress((p) => {
+        if (p >= 92) return p;
+        const increment = p < 40 ? 2.5 + Math.random() * 2 : 0.8 + Math.random() * 1.2;
+        return Math.min(92, p + increment);
+      });
+    }, 200);
+
+    return () => clearInterval(tick);
+  }, [loading]);
+
   const generate = async () => {
     go(5);
     setLoading(true);
+    setProgress(0);
     setDinner(null);
     setRating(null);
 
@@ -126,13 +158,15 @@ export default function DinnerApp() {
 
       if (!res.ok) {
         setDinner({ error: true, message: data?.error });
-        return;
+      } else {
+        setDinner(data as DinnerRecommendation);
       }
-
-      setDinner(data as DinnerRecommendation);
     } catch {
       setDinner({ error: true });
     }
+
+    setProgress(100);
+    await new Promise((r) => setTimeout(r, 450));
     setLoading(false);
   };
 
@@ -681,7 +715,11 @@ export default function DinnerApp() {
                 <div style={{ fontSize: "48px", marginBottom: "24px", animation: "pulse 2s infinite" }}>
                   ⚓
                 </div>
-                <p style={styles.loaderText}>Le Casino compose votre menu du soir…</p>
+                <p style={styles.loaderText}>{loadingMessage(progress)}</p>
+                <div style={styles.progressTrack}>
+                  <div style={styles.progressFill(progress)} />
+                </div>
+                <p style={styles.progressPercent}>{Math.round(progress)} %</p>
               </div>
             ) : dinner?.error ? (
               <div style={{ textAlign: "center", padding: "40px 0" }}>
