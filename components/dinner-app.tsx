@@ -499,13 +499,37 @@ export default function DinnerApp() {
       fontFamily: "inherit",
       marginBottom: "10px",
     },
-    loader: { textAlign: "center", padding: "60px 0" },
+    loader: { textAlign: "center", padding: "48px 0 40px", width: "100%" },
     loaderText: {
       fontSize: "14px",
       color: "#9BB5D4",
       fontStyle: "italic",
-      animation: "pulse 2s ease-in-out infinite",
+      marginBottom: "24px",
+      minHeight: "22px",
     },
+    progressTrack: {
+      width: "100%",
+      height: "6px",
+      background: "#1E3A5F",
+      borderRadius: "999px",
+      overflow: "hidden",
+      marginBottom: "10px",
+    },
+    progressPercent: {
+      fontSize: "11px",
+      letterSpacing: "3px",
+      color: BRAND.gold,
+      textTransform: "uppercase",
+    },
+  };
+
+  const progressFillStyle = {
+    height: "100%",
+    width: `${progress}%`,
+    background: `linear-gradient(90deg, ${BRAND.navy}, ${BRAND.blue}, ${BRAND.lightBlue})`,
+    borderRadius: "999px",
+    transition: "width 0.35s ease-out",
+    boxShadow: `0 0 12px ${BRAND.blue}66`,
   };
 
   return (
@@ -717,7 +741,7 @@ export default function DinnerApp() {
                 </div>
                 <p style={styles.loaderText}>{loadingMessage(progress)}</p>
                 <div style={styles.progressTrack}>
-                  <div style={styles.progressFill(progress)} />
+                  <div style={progressFillStyle} />
                 </div>
                 <p style={styles.progressPercent}>{Math.round(progress)} %</p>
               </div>
