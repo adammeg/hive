@@ -1,15 +1,16 @@
-import {
-  formatAlcoholForPrompt,
-  formatMenuForCompleteMealPrompt,
-  RESTAURANT,
-} from "@/lib/menu";
-
 export interface DinnerPreferences {
   partySize: number;
   occasion: string;
   craving: string;
   budget?: string | null;
   dietary?: string | null;
+}
+
+export interface DinnerContext {
+  restaurantName: string;
+  tagline?: string;
+  menuPrompt: string;
+  alcoholPrompt: string;
 }
 
 export const COURSE_SEQUENCE = ["Entrée", "Plat", "Dessert"] as const;
@@ -39,13 +40,14 @@ export function coursesPerTable(partySize: number): number {
   return partySize * COURSE_SEQUENCE.length;
 }
 
-export function buildDinnerPrompt(prefs: DinnerPreferences): string {
+export function buildDinnerPrompt(prefs: DinnerPreferences, ctx: DinnerContext): string {
   const { partySize, occasion, craving, budget, dietary } = prefs;
-  const menu = formatMenuForCompleteMealPrompt();
-  const alcohol = formatAlcoholForPrompt();
+  const menu = ctx.menuPrompt;
+  const alcohol = ctx.alcoholPrompt;
   const totalCourses = coursesPerTable(partySize);
+  const tagline = ctx.tagline ? ` — ${ctx.tagline}` : "";
 
-  return `Tu es le maître d'hôtel et conseiller culinaire du ${RESTAURANT.name} à La Goulette (Tunisie) — restaurant maritime raffiné, spécialités de la mer, pâtes fraîches et cuisine tunisienne authentique.
+  return `Tu es le maître d'hôtel et conseiller culinaire du ${ctx.restaurantName}${tagline}.
 
 CONTEXTE DU CLIENT :
 - Nombre de convives à table : ${partySize}

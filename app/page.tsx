@@ -1,5 +1,5 @@
-import DinnerApp from "@/components/dinner-app";
+import LandingPage from "@/components/landing-page";
 
 export default function Home() {
-  return <DinnerApp />;
+  return <LandingPage />;
 }

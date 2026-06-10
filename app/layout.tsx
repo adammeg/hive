@@ -1,10 +1,16 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "Restaurant Le Casino — Menu du soir",
-  description:
-    "Recommandations personnalisées pour votre dîner au Restaurant Le Casino, La Goulette",
+  title: `${BRAND_NAME} — ${BRAND_TAGLINE}`,
+  description: "Menu QR, commandes en temps réel, recommandation IA et gestion d'équipe pour restaurants.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({
